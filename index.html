@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic (1997): Estructura Narrativa Clásica en Tres Actos</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050a12;
+            --card-bg: rgba(13, 22, 38, 0.6);
+            --card-border: rgba(212, 175, 55, 0.15);
+            --card-border-hover: rgba(212, 175, 55, 0.4);
+            --text-primary: #f8f9fa;
+            --text-secondary: #a0aec0;
+            --accent-gold: #d4af37;
+            --accent-teal: #4ecdc4;
+            --accent-blue: #00b4d8;
+            --neon-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(28, 37, 65, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(11, 19, 43, 0.5) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Cabecera Heroica */
+        header {
+            position: relative;
+            padding: 100px 20px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(5, 10, 18, 0.2) 0%, var(--bg-color) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .header-title-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+        }
+
+        /* Barra de Navegación Sticky */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 10, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-link {
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: all var(--transition-speed);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+            text-shadow: var(--neon-shadow);
+        }
+
+        /* Buscador e Indicador de Hitos */
+        .filters {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-select {
+            background: rgba(13, 22, 38, 0.8);
+            color: var(--text-primary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .filter-select:hover, .filter-select:focus {
+            border-color: var(--accent-gold);
+            box-shadow: var(--neon-shadow);
+        }
+
+        /* Sección de Gráfico de Curva Narrativa */
+        .narrative-chart-section {
+            max-width: 1200px;
+            margin: 40px auto 20px;
+            padding: 20px;
+            background: rgba(13, 22, 38, 0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chart-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 120px;
+            position: relative;
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-node {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chart-node:hover {
+            fill: #ffffff;
+            r: 8px;
+            filter: drop-shadow(0 0 8px var(--accent-gold));
+        }
+
+        .chart-tooltip {
+            position: absolute;
+            background: rgba(5, 10, 18, 0.95);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            max-width: 250px;
+        }
+
+        /* Estructura del Contenido Principal */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Introducción Pedagógica */
+        .intro-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .intro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-gold);
+        }
+
+        .intro-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .intro-card p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+        }
+
+        /* Secciones de los Actos */
+        .act-section {
+            margin-bottom: 80px;
+            scroll-margin-top: 100px;
+        }
+
+        .act-header {
+            background: linear-gradient(90deg, rgba(28, 37, 65, 0.8) 0%, rgba(5, 10, 18, 0.2) 100%);
+            border-left: 5px solid var(--accent-gold);
+            padding: 25px 30px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .act-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .act-header h2 span {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            display: block;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .act-header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 300;
+            max-width: 900px;
+        }
+
+        /* Grid de Fotogramas */
+        .frames-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de Fotograma */
+        .frame-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .frame-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--card-border-hover);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .frame-card.highlight {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* Relación de aspecto 16:9 */
+            overflow: hidden;
+            background-color: #000;
+            cursor: pointer;
+        }
+
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .frame-card:hover .image-container img {
+            transform: scale(1.06);
+        }
+
+        .frame-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(5, 10, 18, 0.85);
+            backdrop-filter: blur(4px);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .frame-number {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffffff;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            border-radius: 3px;
+            font-weight: 500;
+            z-index: 2;
+        }
+
+        .frame-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .frame-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 8px;
+            transition: color var(--transition-speed);
+        }
+
+        .frame-card:hover .frame-title {
+            color: var(--accent-gold);
+        }
+
+        .frame-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(5, 10, 18, 0.98);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 1100px;
+            width: 100%;
+            background: #0d1626;
+            border: 1px solid var(--accent-gold);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+            display: grid;
+            grid-template-columns: 1.8fr 1fr;
+        }
+
+        @media (max-width: 900px) {
+            .lightbox-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lightbox-media {
+            position: relative;
+            width: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-media img {
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            background: linear-gradient(135deg, #0d1626 0%, #060b12 100%);
+        }
+
+        @media (max-width: 900px) {
+            .lightbox-info {
+                border-left: none;
+                border-top: 1px solid rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+            z-index: 10;
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+            z-index: 10;
+            user-select: none;
+        }
+
+        .lightbox-nav:hover {
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-badge {
+            align-self: flex-start;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .lightbox-act-tag {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .lightbox-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .lightbox-desc {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .lightbox-meta {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #03060a;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        footer .gold-text {
+            color: var(--accent-gold);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            header h2 {
+                font-size: 1.1rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+            .filters {
+                width: 100%;
+                justify-content: center;
+            }
+            .lightbox {
+                padding: 10px;
+            }
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+            .lightbox-prev {
+                left: 10px;
+            }
+            .lightbox-next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header class="animate-fade-in">
+        <div class="header-title-container">
+            <h2>Análisis de Guion y Narrativa Audiovisual</h2>
+            <h1>Titanic (1997) de James Cameron</h1>
+            <h2>La Estructura Clásica en Tres Actos</h2>
+            <p>
+                Una guía de fotogramas interactiva diseñada para estudiantes de artes audiovisuales. Descubre cómo 
+                James Cameron articula la clásica fórmula de Hollywood para equilibrar el conflicto social, el drama romántico 
+                y el cine de catástrofes en una perfecta progresión de tres actos.
+            </p>
+        </div>
+    </header>
+
+    <!-- Barra de Navegación Sticky -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="#acto1" class="nav-link" id="btn-acto1">Acto I</a>
+                <a href="#acto2" class="nav-link" id="btn-acto2">Acto II</a>
+                <a href="#acto3" class="nav-link" id="btn-acto3">Acto III</a>
+            </div>
+            <div class="filters">
+                <select id="hitos-filter" class="filter-select" onchange="filterHitos(this.value)">
+                    <option value="all">Ver Todos los Fotogramas</option>
+                    <option value="puntos-giro">Puntos de Giro e Hitos</option>
+                    <option value="romance">Relación Jack & Rose</option>
+                    <option value="tragedia">Hundimiento & Supervivencia</option>
+                    <option value="presente">Encuadre en el Presente</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gráfico de Curva Narrativa -->
+    <div class="narrative-chart-section max-width">
+        <div class="chart-header">Estructura de la Tensión Dramática</div>
+        <div class="chart-container">
+            <svg class="chart-svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <!-- Línea de Tensión -->
+                <path d="M 0 80 Q 150 75 250 65 T 350 40 L 370 70 Q 500 60 620 50 T 750 20 L 760 60 Q 820 40 880 15 T 1000 90" fill="none" stroke="rgba(212, 175, 55, 0.3)" stroke-width="2"></path>
+                <!-- Línea de Tensión Activa -->
+                <path id="tension-path" d="M 0 80 Q 150 75 250 65 T 350 40 L 370 70 Q 500 60 620 50 T 750 20 L 760 60 Q 820 40 880 15 T 1000 90" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-dasharray="1000" stroke-dashoffset="1000" style="transition: stroke-dashoffset 0.5s;"></path>
+                
+                <!-- Nodos clave de la curva (Interactivas) -->
+                <!-- Acto I -->
+                <circle class="chart-node" cx="60" cy="80" r="5" fill="var(--accent-blue)" onclick="scrollToFrame(6)" data-tip="Detonante: Rose anciana decide contar su historia"></circle>
+                <circle class="chart-node" cx="150" cy="75" r="5" fill="var(--accent-teal)" onclick="scrollToFrame(15)" data-tip="Incidente Incitador: Jack rescata a Rose en la popa"></circle>
+                <circle class="chart-node" cx="320" cy="40" r="6" fill="var(--accent-gold)" onclick="scrollToFrame(21)" data-tip="Primer Punto de Giro: Fiesta en tercera clase y alianza formal"></circle>
+                
+                <!-- Acto II -->
+                <circle class="chart-node" cx="540" cy="55" r="6" fill="var(--accent-teal)" onclick="scrollToFrame(27)" data-tip="Cenit Romántico: Escena de la proa ('Estoy Volando')"></circle>
+                <circle class="chart-node" cx="600" cy="50" r="6" fill="var(--accent-blue)" onclick="scrollToFrame(34)" data-tip="Consumación del Amor en el auto"></circle>
+                <circle class="chart-node" cx="620" cy="50" r="6" fill="#ff4d4d" onclick="scrollToFrame(36)" data-tip="Punto de No Retorno (Midpoint): Choque con el iceberg"></circle>
+                <circle class="chart-node" cx="720" cy="25" r="6" fill="var(--accent-gold)" onclick="scrollToFrame(41)" data-tip="Segundo Punto de Giro: Rose rescata a Jack con el hacha"></circle>
+                
+                <!-- Acto III -->
+                <circle class="chart-node" cx="820" cy="35" r="6" fill="#ff4d4d" onclick="scrollToFrame(51)" data-tip="Clímax Visual: El barco se parte en dos"></circle>
+                <circle class="chart-node" cx="880" cy="15" r="7" fill="#ff4d4d" onclick="scrollToFrame(56)" data-tip="Clímax Dramático: Muerte de Jack y promesa de Rose"></circle>
+                <circle class="chart-node" cx="950" cy="90" r="5" fill="var(--accent-teal)" onclick="scrollToFrame(61)" data-tip="Resolución: Rose arroja el diamante al mar"></circle>
+            </svg>
+            <div id="chart-tooltip" class="chart-tooltip"></div>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main>
+        
+        <!-- Tarjeta Introductoria -->
+        <section class="intro-card animate-fade-in">
+            <h3>La Estructura Estándar de Hollywood</h3>
+            <p>
+                El guion de <strong>Titanic</strong>, escrito por James Cameron, es estudiado internacionalmente como un modelo de precisión en la narrativa clásica en tres actos. Con una duración que excede las 3 horas, el guion utiliza hitos estructurales colocados en momentos matemáticos de la película para mantener la tensión y la cohesión emocional del espectador.
+            </p>
+            <p>
+                Cameron integra de manera soberbia tres tramas paralelas: la <strong>trama romántica</strong> (Jack y Rose), la <strong>trama histórica/catástrofe</strong> (el hundimiento del transatlántico) y la <strong>trama de encuadre</strong> en el presente (Lovett buscando el diamante). El choque con el iceberg (Midpoint) redefine las tramas, transformando el conflicto social entre la aristocracia y la clase obrera en una lucha cruda por la supervivencia física.
+            </p>
+        </section>
+
+        <!-- ACTO I -->
+        <section id="acto1" class="act-section">
+            <div class="act-header">
+                <h2><span>Acto I</span>Presentación e Introducción del Conflicto</h2>
+                <p>
+                    Establece el mundo ordinario y los mundos opuestos de Rose (enjaulada en la riqueza de primera clase) y Jack (libre en tercera clase). Contiene el incidente incitador en el cual Jack salva la vida de Rose y concluye en el Primer Punto de Giro, donde Jack se infiltra en primera clase y luego introduce a Rose a la libertad física en la fiesta de tercera clase, sellando su alianza.
+                </p>
+            </div>
+            <div class="frames-grid" id="grid-acto1"></div>
+        </section>
+
+        <!-- ACTO II -->
+        <section id="acto2" class="act-section">
+            <div class="act-header">
+                <h2><span>Acto II</span>Confrontación y Punto de No Retorno</h2>
+                <p>
+                    El núcleo del desarrollo dramático. Los obstáculos sociales aumentan debido a la presión de Cal y Ruth. La relación se vuelve clandestina e íntima. A la mitad exacta de la película (Midpoint), el barco choca contra el iceberg, alterando por completo las reglas: el conflicto ya no es social sino de supervivencia. El acto culmina en el Segundo Punto de Giro, cuando el agua inunda los camarotes, Jack queda encadenado y Rose decide abandonar su bote para ir a rescatarlo.
+                </p>
+            </div>
+            <div class="frames-grid" id="grid-acto2"></div>
+        </section>
+
+        <!-- ACTO III -->
+        <section id="acto3" class="act-section">
+            <div class="act-header">
+                <h2><span>Acto III</span>Clímax, Desenlace y Resolución</h2>
+                <p>
+                    La hora final del largometraje. Se desatan los eventos climáticos y la catástrofe definitiva: el Titanic se fractura y se sumerge en el abismo. Los personajes luchan en las aguas congeladas, alcanzando el clímax trágico con la muerte de Jack y la promesa de supervivencia de Rose. El desenlace muestra el rescate, la liberación de Rose Dawson en el presente al arrojar la joya, y el reencuentro onírico eterno de los amantes.
+                </p>
+            </div>
+            <div class="frames-grid" id="grid-acto3"></div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">&#10095;</button>
+        
+        <div class="lightbox-content">
+            <div class="lightbox-media">
+                <img id="lightbox-img" src="" alt="Fotograma a pantalla completa">
+            </div>
+            <div class="lightbox-info">
+                <div class="lightbox-act-tag" id="lightbox-act-tag"></div>
+                <div class="lightbox-badge" id="lightbox-badge"></div>
+                <div class="lightbox-title" id="lightbox-title"></div>
+                <div class="lightbox-desc" id="lightbox-desc"></div>
+                <div class="lightbox-meta" id="lightbox-meta"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 - Herramienta Pedagógica para <span class="gold-text">Artes Audiovisuales</span></p>
+        <p>Titanic (1997) &bull; Guion e Imágenes propiedad de Paramount Pictures & 20th Century Studios</p>
+    </footer>
+
+    <!-- Script de Datos y Lógica Interactiva -->
+    <script>
+        // Base de datos de fotogramas corregida y ordenada cronológicamente
+        const framesData = [
+            // ACTO 1 (1 - 20)
+            { id: 1, file: "Titanic_01.jpg", act: 1, title: "Metraje de Partida (1912)", badge: "Prólogo", hito: "presente", desc: "La película se inicia con una secuencia sepia que recrea el zarpe real del Titanic en 1912. Funciona como prólogo lírico, contrastando la gloria del pasado con el trágico naufragio conocido por todos." },
+            { id: 2, file: "Titanic_02.jpg", act: 1, title: "Descenso al Abismo", badge: "Encuadre Temporal", hito: "presente", desc: "En la época moderna (1996), dos sumergibles Mir descienden en la oscuridad absoluta del Atlántico. Cameron introduce el contraste entre la tecnología moderna y las ruinas silentes del pasado." },
+            { id: 3, file: "Titanic_03.jpg", act: 1, title: "Brock Lovett busca la joya", badge: "Presentación", hito: "presente", desc: "El cazador de tesoros Brock Lovett busca el diamante 'El Corazón del Mar' en el camarote hundido. Se establece la codicia inicial antes de dar paso al drama humano." },
+            { id: 4, file: "Titanic_04.jpg", act: 1, title: "La muñeca sepultada", badge: "Metáfora Visual", hito: "presente", desc: "Una cabeza de muñeca de porcelana enterrada en el lodo marino evoca la inocencia perdida y la inmediatez de las vidas humanas truncadas en el naufragio." },
+            { id: 5, file: "Titanic_05.jpg", act: 1, title: "El equipo en el Keldysh", badge: "Detonante", hito: "presente", desc: "Los arqueólogos limpian el lodo de la caja fuerte de Cal, pero solo encuentran el dibujo de una joven desnuda con el collar, revelando que el misterio sigue abierto." },
+            { id: 6, file: "Titanic_06.jpg", act: 1, title: "Rose Dawson Calvert (101 años)", badge: "Relato Enmarcado", hito: "puntos-giro", desc: "Rose anciana ve el reporte del hallazgo del dibujo en la televisión. Su llamada a Lovett sirve de detonante formal para revivir el viaje de 1912 en primera persona." },
+            { id: 7, file: "Titanic_07.jpg", act: 1, title: "Llegada al muelle de Southampton", badge: "Estado Inicial", hito: "romance", desc: "Rose, de 17 años, llega al puerto. Su sombrero gigante simboliza tanto su opulencia aristocrática como la prisión social y familiar en la que se siente atrapada." },
+            { id: 8, file: "Titanic_08.jpg", act: 1, title: "El Titanic listo para zarpar", badge: "Símbolo de Soberbia", hito: "all", desc: "Una toma espectacular que muestra las dimensiones del Titanic. Representa la soberbia humana y el optimismo ciego de la Belle Époque previa a la Gran Guerra." },
+            { id: 9, file: "Titanic_09.jpg", act: 1, title: "Navegando a mar abierto", badge: "Transición Espacial", hito: "all", desc: "El navío avanza majestuoso al inicio del viaje transatlántico. Se establece el microcosmos social estrictamente segregado donde transcurrirá todo el conflicto." },
+            { id: 10, file: "Titanic_10.jpg", act: 1, title: "Jack: '¡Soy el rey del mundo!'", badge: "Presentación Héroe", hito: "romance", desc: "Jack Dawson grita libre en la proa junto a su amigo Fabrizio. Representa la libertad absoluta, la espontaneidad y la ausencia de ataduras materiales." },
+            { id: 11, file: "Titanic_11.jpg", act: 1, title: "Cena y debate aristocrático", badge: "Exposición Social", hito: "all", desc: "Durante el almuerzo en primera clase, Rose desafía a Bruce Ismay citando las ideas de Sigmund Freud, revelando su intelecto e inconformismo con su clase." },
+            { id: 12, file: "Titanic_12.jpg", act: 1, title: "La desesperanza de Rose", badge: "Crisis Interna", hito: "all", desc: "Rose observa el océano desde la cubierta de paseo. Es el retrato visual de su desesperación interna ante un matrimonio forzado y una vida sin pasión." },
+            { id: 13, file: "Titanic_13.jpg", act: 1, title: "Huida en la noche", badge: "Incidente Incitador", hito: "romance", desc: "Abrumada por la falsedad de su entorno, Rose corre llorando hacia la popa del barco en plena noche, buscando acabar con su vida saltando al mar." },
+            { id: 14, file: "Titanic_14.jpg", act: 1, title: "Rose en la barandilla de popa", badge: "Umbral de Muerte", hito: "romance", desc: "Rose cuelga del borde exterior de la popa. Este acto límite la coloca en el espacio de vulnerabilidad donde conocerá a Jack Dawson." },
+            { id: 15, file: "Titanic_15.jpg", act: 1, title: "El rescate en la popa", badge: "Incidente Incitador", hito: "puntos-giro", desc: "Jack convence a Rose de no saltar y la rescata cuando resbala. Este encuentro sella el lazo inicial y desencadena la trama romántica principal." },
+            { id: 16, file: "Titanic_16.jpg", act: 1, title: "El obsequio del diamante azul", badge: "Tensión Social", hito: "all", desc: "Cal regala el diamante 'El Corazón del Mar' a Rose para reafirmar su compromiso y recordarle que es de su propiedad intelectual y física." },
+            { id: 17, file: "Titanic_17.jpg", act: 1, title: "Conversación en cubierta", badge: "Conexión Íntima", hito: "romance", desc: "Jack y Rose caminan y él le enseña sus bocetos de París. Ella admira la honestidad de su mirada artística y su libertad de movimiento." },
+            { id: 18, file: "Titanic_18.jpg", act: 1, title: "Clase informal de escupir", badge: "Ruptura de Clases", hito: "romance", desc: "Jack enseña a Rose a escupir en cubierta. Un juego lúdico de emancipación social interrumpido por la madre de Rose, evidenciando el choque de mundos." },
+            { id: 19, file: "Titanic_19.jpg", act: 1, title: "El descenso de Rose a la cena", badge: "Primer Punto de Giro", hito: "puntos-giro", desc: "Jack, de etiqueta, espera a Rose en la escalera. Ella baja deslumbrante. Simboliza la aceptación formal de Jack en el mundo aristocrático." },
+            { id: 20, file: "Titanic_20.jpg", act: 1, title: "El saludo formal", badge: "Juego de Roles", hito: "romance", desc: "Jack actúa el protocolo besando la mano de Rose con ironía fina. Comienza la velada que expondrá el desprecio y la arrogancia de Cal." },
+            { id: 21, file: "Titanic_21.jpg", act: 1, title: "Fiesta en tercera clase", badge: "Primer Punto de Giro", hito: "puntos-giro", desc: "Rose baila descalza y alegre con Jack. Su comunión auténtica con la clase trabajadora sella su decisión de romper con el orden impuesto, cerrando el Acto I." },
+
+            // ACTO 2 (22 - 50)
+            { id: 22, file: "Titanic_22.jpg", act: 2, title: "La ira del prometido", badge: "Reacción Social", hito: "all", desc: "Al día siguiente de la fiesta, Cal confronta violentamente a Rose y voltea la mesa. Se define la violencia sistémica del patriarcado sobre Rose." },
+            { id: 23, file: "Titanic_23.jpg", act: 2, title: "El corsé opresivo", badge: "Metáfora Física", hito: "all", desc: "Ruth ajusta fuertemente el corsé de Rose mientras le implora sacrificarse por la familia, reflejando el confinamiento físico y social de la mujer." },
+            { id: 24, file: "Titanic_24.jpg", act: 2, title: "La monotonía burguesa en el té", badge: "Despertar Existencial", hito: "all", desc: "Rose observa el té formal y se da cuenta de que si no rompe con Cal, será enjaulada en una inercia superficial de por vida." },
+            { id: 25, file: "Titanic_25.jpg", act: 2, title: "Jack busca a Rose", badge: "Llamado del Héroe", hito: "romance", desc: "Jack, vetado de primera clase, se las ingenia para hablar con Rose a solas en la cubierta. Le advierte que la van a destruir si no escapa de esa jaula." },
+            { id: 26, file: "Titanic_26.jpg", act: 2, title: "Reconciliación en la proa", badge: "Decisión de Rose", hito: "romance", desc: "Rose busca a Jack en la proa de la nave y admite que ha cambiado de opinión, eligiendo estar con él cuando atraquen en Nueva York." },
+            { id: 27, file: "Titanic_27.jpg", act: 2, title: "La escena de la proa: '¡Vuelo!'", badge: "Éxtasis Romántico", hito: "romance", desc: "Jack sostiene a Rose en la barandilla con los brazos abiertos frente al ocaso dorado. Simboliza la máxima libertad espiritual compartida." },
+            { id: 28, file: "Titanic_28.jpg", act: 2, title: "El primer beso en la proa", badge: "Unión de Almas", hito: "romance", desc: "La pareja se besa frente al sol poniente. Cameron captura el punto álgido del romance justo antes del inicio de la tragedia física." },
+            { id: 29, file: "Titanic_29.jpg", act: 2, title: "Rose pide ser dibujada", badge: "Intimidad", hito: "romance", desc: "En el camarote de Cal, Rose se quita la ropa y le pide a Jack que la retrate usando solo la joya azul, confiando en su mirada artística limpia." },
+            { id: 30, file: "Titanic_30.jpg", act: 2, title: "El boceto al desnudo", badge: "Consolidación", hito: "all", desc: "Jack plasma con carbón a Rose en el diván. La escena destaca por su madurez estética, consagrando la belleza e intimidad pura de los amantes." },
+            { id: 31, file: "Titanic_31.jpg", act: 2, title: "La mirada del pintor", badge: "Foco en el Arte", hito: "all", desc: "Un primer plano de la concentración en los ojos de Jack, reforzando la comunión de las miradas en el acto de creación artística." },
+            { id: 32, file: "Titanic_32.jpg", act: 2, title: "Capitán Smith en la vigilia", badge: "Tensión Dramática", hito: "tragedia", desc: "El capitán en el puente de mando nocturno comenta sobre la calma helada del mar. Se construye la tensión del espectador frente a la catástrofe." },
+            { id: 33, file: "Titanic_33.jpg", act: 2, title: "Pasión en el Renault", badge: "Consumación", hito: "romance", desc: "Escapando de Lovejoy, se refugian en la bodega en un auto Renault. Aquí consuman físicamente su amor en un espacio completamente libre del exterior." },
+            { id: 34, file: "Titanic_34.jpg", act: 2, title: "La huella en el cristal", badge: "Icono Pasional", hito: "romance", desc: "La mano de Rose resbala sobre el vidrio empañado del automóvil. Es una toma mítica que inmortaliza la pasión de los jóvenes antes de la inundación." },
+            { id: 35, file: "Titanic_35.jpg", act: 2, title: "Hito del Iceberg: ¡Colisión!", badge: "Punto de No Retorno", hito: "puntos-giro", desc: "El oficial de guardia ordena virar bruscamente pero el Titanic impacta contra el iceberg. Es el Midpoint de la historia; el conflicto pasa de social a supervivencia." },
+            { id: 36, file: "Titanic_35.jpg", act: 2, title: "Destellos de emergencia", badge: "Despertar del Caos", hito: "tragedia", desc: "Rose y la tripulación observan el lanzamiento de las primeras bengalas de socorro, asumiendo con horror que el navío está herido de muerte." },
+            { id: 37, file: "Titanic_36.jpg", act: 2, title: "Jack en el calabozo inundado", badge: "Complicación", hito: "romance", desc: "Cal acusa a Jack falsamente de robo y lo hace encerrar. Jack queda atrapado y encadenado en la cubierta inferior mientras el agua inunda la cabina." },
+            { id: 38, file: "Titanic_37.jpg", act: 2, title: "Rose desciende al rescate", badge: "Segundo Punto de Giro", hito: "puntos-giro", desc: "Rose rehúsa subir al bote salvavidas y corre por los pasillos inundados. Decide arriesgar todo por salvar a Jack de las entrañas inundadas." },
+            { id: 39, file: "Titanic_38.jpg", act: 2, title: "El encuentro en la prisión", badge: "Héroe en Acción", hito: "romance", desc: "Rose localiza a Jack encadenado en la oficina. Con el agua por la cintura, promete buscar ayuda o una herramienta para romper las esposas." },
+            { id: 40, file: "Titanic_39.jpg", act: 2, title: "El golpe del hacha de Rose", badge: "Segundo Punto de Giro", hito: "puntos-giro", desc: "Rose blande un hacha de emergencia y con determinación certera corta el eslabón de la cadena de Jack. Logran escapar juntos del calabozo inundado." },
+            { id: 41, file: "Titanic_40.jpg", act: 2, title: "La inclinación del coloso", badge: "Tragedia Histórica", hito: "tragedia", desc: "Se muestra el Titanic inclinándose notablemente en la noche fría. El caos se apodera del navío mientras el agua devora la proa." },
+            { id: 42, file: "Titanic_41.jpg", act: 2, title: "Jack mira descender el bote", badge: "Amor y Sacrificio", hito: "romance", desc: "Cal y Jack logran subir a Rose a un bote. Jack le sonríe mintiéndole sobre su evacuación, priorizando la vida de ella sobre la de él." },
+            { id: 43, file: "Titanic_42.jpg", act: 2, title: "La cacería de Lovejoy", badge: "Antagonismo", hito: "all", desc: "Rose salta del bote de regreso para quedarse con Jack. Cal, furioso, les dispara con el arma de Lovejoy, quien los acosa en el gran comedor inundado." },
+            { id: 44, file: "Titanic_43.jpg", act: 2, title: "Thomas Andrews y el fin del barco", badge: "Resignación", hito: "all", desc: "En el salón de fumar, Rose se despide del arquitecto Andrews, quien yace estático y culpable ante la chimenea, esperando el trágico fin." },
+            { id: 45, file: "Titanic_44.jpg", act: 2, title: "La orquesta toca la última melodía", badge: "Dignidad Humana", hito: "tragedia", desc: "Los músicos deciden tocar hasta el final para infundir calma en cubierta, demostrando el valor espiritual del arte ante la muerte física." },
+            { id: 46, file: "Titanic_45.jpg", act: 2, title: "El final del Capitán Smith", badge: "Cumplimiento del Deber", hito: "tragedia", desc: "El capitán se aferra al timón de la cabina mientras el agua presiona los cristales, asumiendo su culpa y responsabilidad definitiva en la tragedia." },
+            { id: 47, file: "Titanic_46.jpg", act: 2, title: "El abrazo de los Strauss", badge: "Amor hasta la muerte", hito: "all", desc: "Una pareja de ancianos de primera clase prefiere abrazarse en cama en su stateroom inundado antes de ser separados en los botes." },
+            { id: 48, file: "Titanic_47.jpg", act: 2, title: "Colapso del vidrio de la escalera", badge: "Metáfora del Fin", hito: "tragedia", desc: "El agua revienta la cúpula de vidrio de la Gran Escalera, inundando con furia el epicentro del lujo de la primera clase del transatlántico." },
+            { id: 49, file: "Titanic_48.jpg", act: 2, title: "Jack y Rose en popa", badge: "Límite del Naufragio", hito: "romance", desc: "La pareja lucha por subir al extremo de la popa mientras el Titanic se inclina. Jack le asegura que sobrevivirán, dándole valor." },
+            { id: 50, file: "Titanic_49.jpg", act: 2, title: "Molly Brown mira la caída", badge: "Perspectiva Sobreviviente", hito: "tragedia", desc: "Molly Brown contempla impotente el hundimiento y el pánico del Titanic desde la lejanía silenciosa de su bote salvavidas." },
+
+            // ACTO 3 (51 - 65)
+            { id: 51, file: "Titanic_50.jpg", act: 3, title: "El barco se parte a la mitad", badge: "Clímax Visual", hito: "puntos-giro", desc: "La enorme tensión estructural quiebra el Titanic en dos pedazos en un estruendo metálico de pesadilla, abriendo el tramo final." },
+            { id: 52, file: "Titanic_51.jpg", act: 3, title: "La popa se hunde en vertical", badge: "Hundimiento Final", hito: "tragedia", desc: "La sección final de la popa se sumerge en el abismo del Atlántico, lanzando a Jack, Rose y cientos de almas a las aguas heladas." },
+            { id: 53, file: "Titanic_52.jpg", act: 3, title: "La moldura de madera flotante", badge: "Supervivencia Extrema", hito: "romance", desc: "Jack ayuda a Rose a trepar a un panel de madera flotante, dándose cuenta de que la flotabilidad del trozo solo soporta a Rose." },
+            { id: 54, file: "Titanic_53.jpg", act: 3, title: "Temblando en el frío atlántico", badge: "La Promesa", hito: "romance", desc: "Agarrados de manos, Jack le pide prometer que sobrevivirá a toda costa y que tendrá una vida larga y libre de esa prisión dorada." },
+            { id: 55, file: "Titanic_54.jpg", act: 3, title: "Bote salvavidas busca sobrevivientes", badge: "Búsqueda en la Penumbra", hito: "tragedia", desc: "El oficial Lowe lidera el único bote que regresa a buscar sobrevivientes con linternas entre el cementerio de cuerpos congelados." },
+            { id: 56, file: "Titanic_55.jpg", act: 3, title: "Rose canta bajo el cielo estrellado", badge: "Último Aliento", hito: "romance", desc: "Rose canta débilmente la canción 'Come Josephine...' mirando el firmamento estrellado, buscando mantener el hilo de la consciencia." },
+            { id: 57, file: "Titanic_56.jpg", act: 3, title: "El hundimiento de Jack", badge: "Clímax Dramático", hito: "puntos-giro", desc: "Rose descubre que Jack ha muerto. Besa sus manos y, cumpliendo su promesa, lo deja deslizarse en la fosa oscura del océano." },
+            { id: 58, file: "Titanic_57.jpg", act: 3, title: "El silbato de salvación", badge: "Acción de Rescate", hito: "tragedia", desc: "Rose nada al cadáver de Wilde, le quita el silbato de metal y sopla con desesperación para guiar al bote de Lowe que regresaba." },
+            { id: 59, file: "Titanic_58.jpg", act: 3, title: "Rose Dawson a bordo del Carpathia", badge: "Resolución", hito: "romance", desc: "Rose, envuelta en cobijas, llega a Nueva York y da su nombre como 'Rose Dawson', declarando su liberación definitiva del yugo de Cal." },
+            { id: 60, file: "Titanic_59.jpg", act: 3, title: "La catarsis de Brock Lovett", badge: "Clausura del Presente", hito: "presente", desc: "Brock arroja su cigarrillo y sonríe, comprendiendo que el verdadero tesoro es el relato y el amor de Rose y Jack, no la joya física." },
+            { id: 61, file: "Titanic_60.jpg", act: 3, title: "Rose en el borde de popa del Keldysh", badge: "Devolución de la Joya", hito: "puntos-giro", desc: "Rose anciana descalza en popa de noche. Abre su mano y revela el 'Corazón del Mar' que resguardó todos esos años." },
+            { id: 62, file: "Titanic_61.jpg", act: 3, title: "El lanzamiento de la joya", badge: "Liberación", hito: "puntos-giro", desc: "La anciana arroja el diamante al Atlántico, devolviéndolo a Jack y cerrando el ciclo de amor que inició en el viaje de 1912." },
+            { id: 63, file: "Titanic_62.jpg", act: 3, title: "El sueño eterno de Rose", badge: "Transición Onírica", hito: "presente", desc: "La cámara se enfoca en las fotos de una vida plena de Rose anciana durmiendo plácidamente, sugiriendo su muerte en paz." },
+            { id: 64, file: "Titanic_63.jpg", act: 3, title: "El regreso al Titanic vivo", badge: "Epílogo y Sueño", hito: "all", desc: "Los restos oscuros bajo el mar se iluminan y renacen. La cámara viaja por los corredores dorados hacia el centro del navío." },
+            { id: 65, file: "Titanic_64.jpg", act: 3, title: "La reunión en la Gran Escalera", badge: "Reunión Celestial", hito: "romance", desc: "Las almas que perecieron en el navío reciben a Rose sonrientes. Jack la espera junto al reloj que marca la hora exacta del fin." }
+        ];
+
+        // Función para renderizar los fotogramas en los grids de los tres actos
+        function renderGrid() {
+            const gridActo1 = document.getElementById('grid-acto1');
+            const gridActo2 = document.getElementById('grid-acto2');
+            const gridActo3 = document.getElementById('grid-acto3');
+
+            gridActo1.innerHTML = '';
+            gridActo2.innerHTML = '';
+            gridActo3.innerHTML = '';
+
+            framesData.forEach((frame, idx) => {
+                const card = document.createElement('div');
+                card.className = `frame-card animate-fade-in`;
+                card.id = `frame-${frame.id}`;
+                card.setAttribute('data-hito', frame.hito);
+                card.setAttribute('data-act', frame.act);
+
+                card.innerHTML = `
+                    <div class="image-container" onclick="openLightbox(${idx})">
+                        <span class="frame-badge">${frame.badge}</span>
+                        <span class="frame-number">#${String(frame.id).padStart(2, '0')}</span>
+                        <img src="${frame.file}" alt="${frame.title}" loading="lazy">
+                    </div>
+                    <div class="frame-info">
+                        <div class="frame-title">${frame.title}</div>
+                        <div class="frame-desc">${frame.desc}</div>
+                    </div>
+                `;
+
+                if (frame.act === 1) {
+                    gridActo1.appendChild(card);
+                } else if (frame.act === 2) {
+                    gridActo2.appendChild(card);
+                } else if (frame.act === 3) {
+                    gridActo3.appendChild(card);
+                }
+            });
+        }
+
+        // Variable para controlar el lightbox actual
+        let currentLightboxIndex = 0;
+
+        // Abrir Lightbox
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const frame = framesData[index];
+            
+            document.getElementById('lightbox-img').src = frame.file;
+            document.getElementById('lightbox-act-tag').innerText = `Acto ${frame.act}`;
+            document.getElementById('lightbox-badge').innerText = frame.badge;
+            document.getElementById('lightbox-title').innerText = frame.title;
+            document.getElementById('lightbox-desc').innerText = frame.desc;
+            document.getElementById('lightbox-meta').innerText = `Archivo: ${frame.file} | Fotograma #${String(frame.id).padStart(2, '0')} de 65`;
+            
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Detener scroll de fondo
+        }
+
+        // Cerrar Lightbox
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Navegar Lightbox (Siguiente/Anterior)
+        function navigateLightbox(direction) {
+            currentLightboxIndex += direction;
+            if (currentLightboxIndex < 0) {
+                currentLightboxIndex = framesData.length - 1;
+            } else if (currentLightboxIndex >= framesData.length) {
+                currentLightboxIndex = 0;
+            }
+            openLightbox(currentLightboxIndex);
+        }
+
+        // Cerrar Lightbox con la tecla ESC y navegar con flechas
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            }
+        });
+
+        // Filtrar Hitos Narrativos
+        function filterHitos(filterVal) {
+            const cards = document.querySelectorAll('.frame-card');
+            cards.forEach(card => {
+                const hito = card.getAttribute('data-hito');
+                const badge = card.querySelector('.frame-badge').innerText.toLowerCase();
+                
+                let show = false;
+                if (filterVal === 'all') {
+                    show = true;
+                } else if (filterVal === 'puntos-giro') {
+                    show = (hito === 'puntos-giro' || badge.includes('giro') || badge.includes('incitador') || badge.includes('midpoint') || badge.includes('clímax') || badge.includes('detonante') || badge.includes('liberación'));
+                } else if (filterVal === 'romance') {
+                    show = (hito === 'romance' || badge.includes('romántico') || badge.includes('unión') || badge.includes('consumación') || badge.includes('intimidad') || badge.includes('promesa'));
+                } else if (filterVal === 'tragedia') {
+                    show = (hito === 'tragedia' || badge.includes('hundimiento') || badge.includes('tragedia') || badge.includes('resistencia') || badge.includes('colapso') || badge.includes('clímax'));
+                } else if (filterVal === 'presente') {
+                    show = (hito === 'presente' || badge.includes('prólogo') || badge.includes('presente') || badge.includes('relato') || badge.includes('clausura'));
+                }
+
+                if (show) {
+                    card.style.display = 'flex';
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Scroll suave y resaltado hacia un fotograma específico
+        function scrollToFrame(id) {
+            const card = document.getElementById(`frame-${id}`);
+            if (card) {
+                // Si el filtro oculta la tarjeta, lo desactivamos temporalmente
+                document.getElementById('hitos-filter').value = 'all';
+                filterHitos('all');
+
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('highlight');
+                setTimeout(() => {
+                    card.classList.remove('highlight');
+                }, 3000);
+            }
+        }
+
+        // Control del tooltip de la curva narrativa interactiva
+        const nodes = document.querySelectorAll('.chart-node');
+        const tooltip = document.getElementById('chart-tooltip');
+
+        nodes.forEach(node => {
+            node.addEventListener('mousemove', (e) => {
+                const text = node.getAttribute('data-tip');
+                tooltip.innerHTML = text;
+                tooltip.style.opacity = 1;
+                tooltip.style.left = `${e.pageX + 15}px`;
+                tooltip.style.top = `${e.pageY - 15}px`;
+            });
+
+            node.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = 0;
+            });
+        });
+
+        // Resaltar navegación activa basada en la posición de scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['acto1', 'acto2', 'acto3'];
+            let currentActive = 'acto1';
+            
+            sections.forEach(secId => {
+                const sec = document.getElementById(secId);
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= 200) {
+                    currentActive = secId;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(`btn-${currentActive}`).classList.add('active');
+
+            // Ajustar progreso en la curva de tensión del SVG
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPos = window.scrollY;
+            const progress = (scrollPos / totalScroll) * 1000;
+            document.getElementById('tension-path').style.strokeDashoffset = 1000 - progress;
+        });
+
+        // Inicializar
+        window.onload = () => {
+            renderGrid();
+            // Iniciar progreso en el path
+            document.getElementById('tension-path').style.strokeDashoffset = 1000;
+        };
+    </script>
+</body>
+</html>
